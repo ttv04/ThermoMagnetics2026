@@ -3,7 +3,6 @@ openfemm;
 newdocument(0);
 
 % Define problem
-% mi_probdef(0,'meters','planar',1e-8,1,30);
 
 
 % Set up the material needed: Air and Copper 18 AWG blocks
@@ -19,13 +18,13 @@ function analyze()
     mi_createmesh;
     mi_analyze;
     mi_loadsolution;
-    mo_showdensityplot(1, 0, 0.00759254755237908, 5.41379792221522e-006, 'mag');
+    mo_showdensityplot(1, 0, 0.00759254755237908, 5.41379792221522e-006, 'mag'); 
 end
 
 
-frame_rate = 1;
+frame_rate = 10;
 
-n = 20;
+n = 4;
 circ_ang = 360;
 max_seg = 10;
 
@@ -122,6 +121,7 @@ for i = 1:n
 
     % mi_setblockprop('Steel', 0, 1, 'a', 0, 0, 0);
     
+    mi_probdef(0,'inches','axi',1e-8,0,30);
     mi_refreshview;
     analyze();
     pause(frame_rate);
